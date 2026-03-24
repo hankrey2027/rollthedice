@@ -41,6 +41,7 @@ fun DiceRollerApp() {
     // Set of all tiles that have been shut
     val shutTiles = remember { mutableStateListOf<Int>() }
 
+    //AI helped consolidate the dice pictures and made it easier to use
     // Array containing the drawable resources for the dice faces
     val dieArray = intArrayOf(
         R.drawable.dice1, R.drawable.dice2, R.drawable.dice3,
@@ -144,6 +145,9 @@ fun DiceRollerApp() {
     }
 }
 
+
+//AI helped develop the clickable grid
+//Helped with the clickable function, and how to create it all without needing many lines of code
 @Composable
 fun ClickableGrid(
     shutTiles: List<Int>,
@@ -156,7 +160,8 @@ fun ClickableGrid(
                 repeat(3) { colIndex ->
                     val tileValue = rowIndex * 3 + colIndex + 1
                     val isAlreadyShut = tileValue in shutTiles
-                    
+
+                    // I asked AI to outline the game rules:
                     // Button is enabled only if:
                     // 1. It hasn't been shut yet
                     // 2. Its value is less than or equal to what's left of the current roll
