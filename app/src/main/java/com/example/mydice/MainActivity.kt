@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -19,6 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -37,7 +39,11 @@ fun DiceRollerApp() {
     
     // Remaining value needed to "clear" the current roll
     var currentRollRemaining by remember { mutableIntStateOf(0) }
-    
+
+    // Controls whether the win trophy popup is visible
+    var showTrophyDialog by remember { mutableStateOf(false) }
+
+
     // Set of all tiles that have been shut
     val shutTiles = remember { mutableStateListOf<Int>() }
 
@@ -51,6 +57,42 @@ fun DiceRollerApp() {
 
     val isGameOver = currentRollRemaining > 0 && (1..9).none { it !in shutTiles && it <= currentRollRemaining }
     val isGameWon = shutTiles.size == 9
+
+
+    // Show the trophy dialog as soon as the player wins
+    LaunchedEffect(isGameWon) {
+        if (isGameWon) showTrophyDialog = true
+    }
+
+    // Win Trophy Popup
+    if (showTrophyDialog) {
+        Dialog(onDismissRequest = { showTrophyDialog = false }) {
+            Column(
+                modifier = Modifier
+                    .background(Color.White, shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
+                    .padding(24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    text = " 🎉 CONGRATS 🎉 ",
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color(0xFF4CAF50)
+                )
+                Spacer(modifier = Modifier.height(16.dp))
+                Image(
+                    painter = painterResource(id = R.drawable.wintrophy),
+                    contentDescription = "Win Trophy",
+                    modifier = Modifier.size(200.dp)
+                )
+                Spacer(modifier = Modifier.height(16.dp))
+                Button(onClick = { showTrophyDialog = false }) {
+                    Text("Close")
+                }
+            }
+        }
+    }
+
 
     Column(
         modifier = Modifier
