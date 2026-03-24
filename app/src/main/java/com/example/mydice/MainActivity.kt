@@ -41,6 +41,7 @@ fun DiceRollerApp() {
     // Set of all tiles that have been shut
     val shutTiles = remember { mutableStateListOf<Int>() }
 
+    //AI helped consolidate the dice pictures and made it easier to use
     // Array containing the drawable resources for the dice faces
     val dieArray = intArrayOf(
         R.drawable.dice1, R.drawable.dice2, R.drawable.dice3,
